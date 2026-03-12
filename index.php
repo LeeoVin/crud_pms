@@ -16,13 +16,19 @@ $result = mysqli_query($conn, $sql);
 <head>
     <meta charset="UTF-8">
     <title>Product Management</title>
-    <!-- Bootstrap CSS -->
-    <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 <div class="container mt-5">
     <h2 class="mb-4">Product Management</h2>
-    <a href="create.php" class="btn btn-success mb-3">Add Product</a>
+
+    <!-- Top buttons -->
+    <div class="mb-3">
+        <a href="create.php" class="btn btn-success">Add Product</a>
+        <a href="categories.php" class="btn btn-primary">Manage Categories</a>
+        <a href="brands.php" class="btn btn-primary">Manage Brands</a>
+    </div>
 
     <table class="table table-bordered table-striped">
         <thead class="table-dark">
@@ -53,7 +59,7 @@ $result = mysqli_query($conn, $sql);
                     <td>
                         <a href="edit.php?id=<?php echo $row['products_id']; ?>" class="btn btn-primary btn-sm">Edit</a>
                         <a href="delete.php?id=<?php echo $row['products_id']; ?>" class="btn btn-danger btn-sm"
-                        onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
+                           onclick="return confirm('Are you sure you want to delete this product?');">Delete</a>
                     </td>
                 </tr>
             <?php endwhile; ?>
@@ -65,7 +71,8 @@ $result = mysqli_query($conn, $sql);
         </tbody>
     </table>
 </div>
-<!-- Bootstrap JS Bundle -->
-<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Bootstrap JS via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

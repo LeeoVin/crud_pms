@@ -1,11 +1,18 @@
 <?php
 include "db.php";
 
-$id = $_GET['id'];
+// Make sure ID is passed
+if(!isset($_GET['id']) || !is_numeric($_GET['id'])){
+    die("No product ID specified.");
+}
 
-$sql = "DELETE FROM products WHERE id=$id";
+$products_id = (int)$_GET['id'];
 
-mysqli_query($conn,$sql);
+// Delete the product
+$sql = "DELETE FROM products WHERE products_id = $products_id";
+mysqli_query($conn, $sql);
 
-header("Location:index.php");
+// Redirect back to index
+header("Location: index.php");
+exit();
 ?>

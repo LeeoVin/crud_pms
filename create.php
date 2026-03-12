@@ -13,8 +13,8 @@ $brandQuery = mysqli_query($conn, "SELECT * FROM brands ORDER BY brands_name ASC
 <head>
     <meta charset="UTF-8">
     <title>Add Product</title>
-    <!-- Bootstrap CSS -->
-    <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap CSS via CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 <body>
 <div class="container mt-5">
@@ -39,11 +39,15 @@ $brandQuery = mysqli_query($conn, "SELECT * FROM brands ORDER BY brands_name ASC
             <div class="d-flex align-items-center">
                 <select name="categories_id" class="form-select me-2" id="categories_id" required>
                     <option value="">-- Select Category --</option>
-                    <?php while($cat = mysqli_fetch_assoc($catQuery)) { ?>
-                        <option value="<?php echo $cat['categories_id']; ?>"><?php echo htmlspecialchars($cat['category_name']); ?></option>
+                    <?php
+                    mysqli_data_seek($catQuery, 0);
+                    while($cat = mysqli_fetch_assoc($catQuery)) { ?>
+                        <option value="<?php echo $cat['categories_id']; ?>">
+                            <?php echo htmlspecialchars($cat['category_name']); ?>
+                        </option>
                     <?php } ?>
                 </select>
-                <a href="add_category.php" class="btn btn-secondary btn-sm">Add New</a>
+                <a href="categories.php" class="btn btn-secondary btn-sm">Manage Categories</a>
             </div>
         </div>
 
@@ -53,11 +57,15 @@ $brandQuery = mysqli_query($conn, "SELECT * FROM brands ORDER BY brands_name ASC
             <div class="d-flex align-items-center">
                 <select name="brands_id" class="form-select me-2" id="brands_id" required>
                     <option value="">-- Select Brand --</option>
-                    <?php while($brand = mysqli_fetch_assoc($brandQuery)) { ?>
-                        <option value="<?php echo $brand['brands_id']; ?>"><?php echo htmlspecialchars($brand['brands_name']); ?></option>
+                    <?php
+                    mysqli_data_seek($brandQuery, 0);
+                    while($brand = mysqli_fetch_assoc($brandQuery)) { ?>
+                        <option value="<?php echo $brand['brands_id']; ?>">
+                            <?php echo htmlspecialchars($brand['brands_name']); ?>
+                        </option>
                     <?php } ?>
                 </select>
-                <a href="add_brand.php" class="btn btn-secondary btn-sm">Add New</a>
+                <a href="brands.php" class="btn btn-secondary btn-sm">Manage Brands</a>
             </div>
         </div>
 
@@ -73,7 +81,7 @@ $brandQuery = mysqli_query($conn, "SELECT * FROM brands ORDER BY brands_name ASC
     </form>
 </div>
 
-<!-- Bootstrap JS Bundle -->
-<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap JS via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
